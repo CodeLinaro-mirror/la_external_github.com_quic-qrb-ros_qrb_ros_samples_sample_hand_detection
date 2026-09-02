@@ -107,11 +107,18 @@ Run the sample on device
 # setup runtime environment
 source /usr/share/qirp-setup.sh
 
+# Export the NN inference required variables.
+export ADSP_LIBRARY_PATH="/usr/lib/rfsa/adsp;/usr/lib/rfsa/adsp/hexagon-v81"
+export CDSP_LIBRARY_PATH="/vendor/dsp/cdsp0;/usr/lib/rfsa/adsp/hexagon-v81"
+
 # Launch the sample hand detection node with an image publisher, You can replace 'image_path' with the path to your desired image.
 ros2 launch sample_hand_detection launch_with_image_publisher.py image_path:=<path/for/your/image.jpg> model_path:=/opt/model/
 
 # Launch the sample hand detection node with qrb_ros_camera ros node.
 ros2 launch sample_hand_detection launch_with_qrb_ros_camera.py model_path:=/opt/model/
+
+# Launch the sample hand detection node with the IQ10 camera.
+ros2 launch sample_hand_detection launch_with_qrb_ros_camera_iq10.py model_path:=/opt/model/
 ```
 </details>
 
@@ -147,6 +154,9 @@ Run
 ```bash
 source install/setup.bash
 ros2 launch sample_hand_detection launch_with_qrb_ros_camera.py model_path:=/opt/model/
+
+# Launch with the IQ10 camera.
+ros2 launch sample_hand_detection launch_with_qrb_ros_camera_iq10.py model_path:=/opt/model/
 ```
 </details>
 
