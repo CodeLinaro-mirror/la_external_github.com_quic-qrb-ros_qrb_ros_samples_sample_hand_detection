@@ -1,3 +1,9 @@
+ros-jazzy-sample-hand-detection (1.1.0.3) noble; urgency=medium
+
+  * Use SingleThreadedExecutor to fix low and unstable output FPS on IQ10.
+
+ -- Tim Zhang <timzhang@qti.qualcomm.com>  Thu, 10 Sep 2026 12:00:00 +0800
+
 ros-jazzy-sample-hand-detection (1.1.0.2) noble; urgency=medium
 
   * Add IQ10 camera launch support.

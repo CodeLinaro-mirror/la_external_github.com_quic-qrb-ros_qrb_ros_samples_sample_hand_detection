@@ -11,7 +11,7 @@ from hand_palm_detector import nv12_to_bgr, resize_pad, denormalize_detections, 
 from visualization import draw_detections, draw_landmarks, draw_roi, HAND_CONNECTIONS
 import rclpy
 from rclpy.node import Node
-from rclpy.executors import MultiThreadedExecutor
+from rclpy.executors import SingleThreadedExecutor
 from rclpy.qos import QoSProfile, QoSHistoryPolicy, ReliabilityPolicy
 from rclpy.logging import LoggingSeverity, set_logger_level
 from sensor_msgs.msg import Image
@@ -477,7 +477,7 @@ def main(args=None):
     executor = None
     try:
         hand_detector_node = HandLandmarkDetector()
-        executor = MultiThreadedExecutor(num_threads=4)
+        executor = SingleThreadedExecutor()
         executor.add_node(hand_detector_node)
         executor.spin()
     except KeyboardInterrupt:
